@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AULA Control: unofficial software for the AULA F99</title>
+<meta name="description" content="Free, unofficial Windows software for the AULA F99, F99 Pro and F99 Wired. Remap keys, paint per-key RGB, pick lighting effects and record macros. One small exe, no installer.">
+<meta property="og:title" content="AULA Control: unofficial AULA keyboard software">
+<meta property="og:description" content="Free, unofficial Windows software for the AULA F99, F99 Pro and F99 Wired. Remap keys, paint per-key RGB, pick lighting effects and record macros. One small exe, no installer.">
+<meta property="og:image" content="https://bummblebeedev.github.io/aula-control/assets/social.png">
+<meta property="og:url" content="https://bummblebeedev.github.io/aula-control/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='7' width='28' height='18' rx='4' fill='%23f5f5f7'/%3E%3Cpath d='M7 12h3v3H7zm5 0h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3zM9 18h14v2.5H9z' fill='%23000'/%3E%3C/svg%3E">
+<style>
+:root { --accent: #f5f5f7; --on-accent: #000; --glow: 200, 200, 210; --grad: linear-gradient(92deg, #fff 0%, #b8b8c0 45%, #8e8e96 75%, #fff 100%); }
+:root {
+    --bg: #000; --surface: #0a0a0b; --surface2: #121214; --border: #1d1d20; --border2: #2c2c30;
+    --text: #f5f5f7; --muted: #8e8e93; --dim: #5c5c62;
+    --ok: #30d158; --warn: #ffb340;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    --maxw: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; height: auto; }
+  .wrap { width: min(var(--maxw), calc(100% - 48px)); margin: 0 auto; }
+
+  /* nav */
+  header.nav { position: sticky; top: 0; z-index: 20; background: rgba(0, 0, 0, .72); backdrop-filter: saturate(180%) blur(18px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+  header.nav.scrolled { border-bottom-color: var(--border); }
+  header.nav .wrap { display: flex; align-items: center; height: 60px; gap: 28px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: -.01em; }
+  .mark svg { width: 26px; height: 26px; }
+  .pill { font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border2); color: var(--muted); }
+  .nav-links { display: flex; gap: 22px; margin-left: auto; color: var(--muted); font-size: 14px; }
+  .nav-links a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 44px; padding: 0 20px; border-radius: 12px; font-weight: 600; font-size: 14.5px;
+    border: 1px solid var(--border2); background: var(--surface2); color: var(--text); transition: transform .2s var(--ease), background .2s, border-color .2s, box-shadow .2s; white-space: nowrap; }
+  .btn:hover { transform: translateY(-1px); border-color: #3a3a40; }
+  .btn svg { width: 18px; height: 18px; flex: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .btn.primary:hover { box-shadow: 0 10px 30px -10px rgba(var(--glow), .7); }
+  .btn.small { height: 34px; padding: 0 14px; font-size: 13px; border-radius: 10px; }
+  .nav .btn.small { margin-left: 4px; }
+
+  /* hero */
+  .hero { position: relative; padding: 96px 0 0; text-align: center; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -10% -20% auto; height: 760px; pointer-events: none;
+    background: radial-gradient(45% 55% at 50% 35%, rgba(var(--glow), .17), transparent 70%); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; height: 32px; padding: 0 14px 0 6px; border-radius: 999px; border: 1px solid var(--border2); background: rgba(18, 18, 20, .7); color: var(--muted); font-size: 13px; position: relative; }
+  .eyebrow b { color: var(--text); font-weight: 600; background: var(--surface2); border: 1px solid var(--border2); border-radius: 999px; padding: 1px 9px; font-size: 12px; }
+  h1 { position: relative; margin: 22px auto 18px; max-width: 880px; font-size: clamp(40px, 6.4vw, 72px); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; }
+  h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { position: relative; max-width: 640px; margin: 0 auto; color: var(--muted); font-size: 18px; line-height: 1.55; }
+  .cta { position: relative; display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+  .cta-note { position: relative; margin-top: 14px; color: var(--dim); font-size: 13px; }
+
+  /* product shot */
+  .shot-wrap { position: relative; margin: 64px auto 0; width: min(1160px, calc(100% - 32px)); }
+  .switch { display: inline-flex; padding: 4px; gap: 2px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--border); margin-bottom: 18px; position: relative; }
+  .switch button { all: unset; cursor: pointer; height: 32px; padding: 0 16px; border-radius: 9px; font-size: 13.5px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; transition: color .2s, background .25s var(--ease); }
+  .switch button .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .switch button.on { background: #26262a; color: var(--text); }
+  .window { position: relative; border-radius: 14px; border: 1px solid var(--border2); overflow: hidden; background: #000;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .03), 0 40px 120px -30px rgba(0, 0, 0, .9), 0 30px 80px -40px rgba(var(--glow), .45); }
+  .window img { width: 100%; aspect-ratio: 1320 / 800; object-fit: cover; transition: opacity .45s var(--ease); }
+  .window img.alt { position: absolute; inset: 0; }
+  .window img:not(.on) { opacity: 0; }
+  .fade-bottom { position: absolute; left: 0; right: 0; bottom: -1px; height: 38%; background: linear-gradient(transparent, #000); pointer-events: none; }
+
+  /* sections */
+  section { padding: 110px 0 0; }
+  .sec-head { max-width: 640px; margin-bottom: 42px; }
+  .sec-head .kicker { color: var(--muted); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .sec-head h2 { margin: 10px 0 12px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -.03em; font-weight: 700; }
+  .sec-head p { margin: 0; color: var(--muted); font-size: 16.5px; }
+
+  /* features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
+  .feature { background: var(--bg); padding: 28px; transition: background .3s; }
+  .feature:hover { background: var(--surface); }
+  .feature .ic { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; background: var(--surface2); border: 1px solid var(--border2); margin-bottom: 18px; }
+  .feature .ic svg { width: 20px; height: 20px; fill: var(--text); }
+  .feature h4 { margin: 0 0 6px; font-size: 16px; letter-spacing: -.01em; }
+  .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+  .gallery figure { margin: 0; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); overflow: hidden; }
+  .gallery img { width: 100%; }
+  .gallery figcaption { padding: 14px 18px 16px; color: var(--muted); font-size: 13.5px; border-top: 1px solid var(--border); }
+  .gallery figcaption b { color: var(--text); font-weight: 600; }
+
+  /* install */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: s; }
+  .step { border-radius: 18px; border: 1px solid var(--border); background: var(--surface); padding: 26px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--border2); font-weight: 600; font-size: 13px; margin-bottom: 16px; }
+  .step h4 { margin: 0 0 6px; font-size: 16px; }
+  .step p { margin: 0; color: var(--muted); font-size: 14px; }
+  .step a { color: var(--text); text-decoration: underline; text-decoration-color: var(--dim); text-underline-offset: 3px; }
+
+  /* faq */
+  .faq { max-width: 820px; }
+  details { border-bottom: 1px solid var(--border); }
+  summary { list-style: none; cursor: pointer; padding: 20px 0; font-weight: 600; font-size: 16px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg) translateY(-3px); transition: transform .3s var(--ease); flex: none; }
+  details[open] summary::after { transform: rotate(225deg) translateY(-3px); }
+  details p { margin: 0 0 20px; color: var(--muted); font-size: 15px; max-width: 720px; }
+
+  /* final cta + footer */
+  .final { margin-top: 110px; border-radius: 24px; border: 1px solid var(--border); padding: 64px 32px; text-align: center; position: relative; overflow: hidden;
+    background: radial-gradient(60% 90% at 50% 100%, rgba(var(--glow), .15), transparent 70%), var(--surface); }
+  .final h2 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.03em; }
+  .final p { margin: 0 auto; color: var(--muted); max-width: 520px; }
+  footer { padding: 56px 0 64px; color: var(--dim); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 28px; }
+  footer p { margin: 0; max-width: 640px; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease), transform .8s var(--ease); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 900px) {
+    .steps, .gallery { grid-template-columns: 1fr; }
+    .facts { grid-template-columns: 1fr 1fr; }
+    .features { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    header.nav .btn.small { margin-left: auto; }
+  }
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } .hero { padding-top: 64px; } }
+  /* facts strip under the hero */
+  section.strip { padding-top: 72px; }
+  .facts { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--border); gap: 1px; }
+  .facts > div { background: var(--bg); padding: 22px 24px; display: flex; flex-direction: column; gap: 4px; }
+  .facts b { font-size: 17px; font-weight: 600; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .facts span { color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .facts .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  code { font: 13px Consolas, "Cascadia Mono", monospace; background: var(--surface2); border: 1px solid var(--border2); border-radius: 5px; padding: 1px 5px; color: #d1d1d6; }
+</style>
+</head>
+<body>
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="AULA Control"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="7" width="28" height="18" rx="4.5" fill="#f5f5f7"/><path d="M7 12h3v3H7zm5 0h3v3h-3zm5 0h3v3h-3zm5 0h3v3h-3zM9 18h14v2.5H9z" fill="#000"/></svg>AULA Control <span class="pill">Unofficial</span></a>
+    <nav class="nav-links"><a href="#features">Features</a><a href="#install">Install</a><a href="#faq">FAQ</a><a href="https://github.com/Bummblebeedev/aula-control">GitHub</a></nav>
+    <a class="btn small" href="https://github.com/Bummblebeedev/aula-control/releases/latest">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow reveal"><b>v1.1.0</b> Free for Windows 10 and 11</span>
+      <h1 class="reveal" style="--d:.06s">Your AULA F99, <span class="grad">without the clunky driver.</span></h1>
+      <p class="lede reveal" style="--d:.12s">A clean, fast replacement for the stock AULA software for the F99, F99 Pro and F99 Wired. Remap keys, paint per-key RGB and record macros. One small exe with no installer.</p>
+      <div class="cta reveal" style="--d:.18s">
+        <a class="btn primary" href="https://github.com/Bummblebeedev/aula-control/releases/latest/download/AULA.exe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6z"/><path d="M4 19h16v2H4z"/></svg>Download AULA.exe</a>
+        <a class="btn" href="#features">See features</a>
+      </div>
+      <p class="cta-note reveal" style="--d:.22s">AULA.exe · 2 MB · Windows 10/11 x64 · Needs the .NET 8 Desktop Runtime</p>
+    </div>
+    <div class="shot-wrap reveal" style="--d:.28s">
+      <div class="switch" role="tablist" aria-label="Screens">
+        <button class="on" data-i="0" role="tab" aria-selected="true">Lighting</button><button data-i="1" role="tab" aria-selected="false">Per-key colour</button><button data-i="2" role="tab" aria-selected="false">Key remap</button>
+      </div>
+      <div class="window" id="window">
+        <img class="on" src="assets/aula-lighting.png" alt="Lighting page showing the AULA effects on the F99 layout" width="1980" height="1200">
+        <img class="alt" src="assets/aula-paint.png" alt="Painting per-key colours by dragging across the F99" width="1980" height="1200" loading="lazy">
+        <img class="alt" src="assets/aula-keys.png" alt="Choosing new functions for the selected keys" width="1980" height="1200" loading="lazy">
+        <div class="fade-bottom"></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="strip">
+    <div class="wrap facts reveal">
+      <div><b>F99 · Pro · Wired</b><span>Supported keyboard</span></div>
+      <div><b>2 MB</b><span>Single exe, no installer</span></div>
+      <div><b>USB cable</b><span>Connection</span></div>
+      <div><b><i class="dot" style="background:var(--warn)"></i>Preview</b><span>Not yet tested on a real F99. It follows the stock driver's protocol.</span></div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Features</div>
+        <h2>Everything the stock driver does, minus the clutter.</h2>
+        <p>A dark, focused interface built around an on-screen copy of your keyboard. Click or drag the keys you want to change.</p>
+      </div>
+      <div class="features reveal">
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.5 4.5h13A2.5 2.5 0 0 1 19 7v6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 1 13V7a2.5 2.5 0 0 1 2.5-2.5Zm1 2.8v1.8h1.8V7.3Zm3.1 0v1.8h1.8V7.3Zm3.1 0v1.8h1.8V7.3Zm3.1 0v1.8h1.8V7.3ZM6 11.3v1.6h8v-1.6Z"/></svg></div><h4>Remap any key</h4><p>Assign keys, media controls, app shortcuts, key combinations or macros. Drag to select several keys at once.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path d="M10 2a8 8 0 1 0 0 16c1 0 1.6-.8 1.6-1.6 0-.5-.2-.8-.4-1.1-.2-.3-.4-.6-.4-1 0-.9.7-1.6 1.6-1.6h1.9A3.7 3.7 0 0 0 18 9c0-3.9-3.6-7-8-7Zm-4.4 8a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm2.4-3.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm4 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm2.4 3.2a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg></div><h4>Per-key RGB, drag to paint</h4><p>Pick a colour and drag across the keyboard. Alt erases. A spectrum fill, presets and recently used colours are one click away.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path d="M9 1.5 10.6 6 15 7.5l-4.4 1.6L9 13.5 7.4 9.1 3 7.5 7.4 6Z"/><path d="M15.2 11.6l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></svg></div><h4>14 effects, previewed</h4><p>Every built-in effect (15 on the F99 Pro) plays on an on-screen keyboard as you tune brightness, speed and colour.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.8a8.2 8.2 0 1 1 0 16.4 8.2 8.2 0 0 1 0-16.4Zm0 1.9a6.3 6.3 0 1 0 0 12.6 6.3 6.3 0 0 0 0-12.6Z"/><circle cx="10" cy="10" r="3.8"/></svg></div><h4>Macro recorder</h4><p>Record key sequences with their timing, adjust the delays, then put them on any key.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path d="M3 4.5A1.5 1.5 0 0 1 4.5 3h11A1.5 1.5 0 0 1 17 4.5v2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 6.5Zm0 9A1.5 1.5 0 0 1 4.5 12h11a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 15.5ZM4.5 9h11v2h-11Z"/></svg></div><h4>Profiles</h4><p>Keep separate setups for work and games. Switch from the title bar and import or export them as files.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path d="M6.5 6A4.5 4.5 0 0 0 2 10.5v1A3.5 3.5 0 0 0 5.5 15c1.2 0 2-.6 2.7-1.4l.4-.6h2.8l.4.6c.7.8 1.5 1.4 2.7 1.4a3.5 3.5 0 0 0 3.5-3.5v-1A4.5 4.5 0 0 0 13.5 6Zm-.5 2.5h1v1.2h1.2v1H7v1.2H6v-1.2H4.8v-1H6Zm7.5.2a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Zm-1.6 1.6a.8.8 0 1 1 0 1.6.8.8 0 0 1 0-1.6Z"/></svg></div><h4>Game mode</h4><p>Block the Windows key, Alt+Tab and Alt+F4 while you play. It keeps working from the system tray.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path d="M7 1.5h1.5v2h3v-2H13v2h1A2.5 2.5 0 0 1 16.5 6v1h2v1.5h-2v3h2V13h-2v1a2.5 2.5 0 0 1-2.5 2.5h-1v2h-1.5v-2h-3v2H7v-2H6A2.5 2.5 0 0 1 3.5 14v-1h-2v-1.5h2v-3h-2V7h2V6A2.5 2.5 0 0 1 6 3.5h1Zm.5 6v5h5v-5Z"/></svg></div><h4>Saved on the keyboard</h4><p>Lighting, remaps and macros are written into the keyboard, so they stay when you plug it into another PC.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path d="M8.4 2.2A8 8 0 1 0 17.8 11.6 6.5 6.5 0 0 1 8.4 2.2Z"/></svg></div><h4>Sleep timer</h4><p>Choose how long the keyboard waits before the backlight turns off, from 1 minute to never.</p></div>
+        <div class="feature"><div class="ic"><svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 1.8a8.2 8.2 0 1 1 0 16.4 8.2 8.2 0 0 1 0-16.4Zm-.1 11.6a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2ZM10 5c-1.8 0-3.1 1.1-3.2 2.8h2c.1-.7.5-1.1 1.2-1.1.7 0 1.1.4 1.1 1 0 .5-.3.8-.9 1.2-.9.5-1.3 1.1-1.2 2.1v.4h1.9v-.3c0-.6.2-.9.9-1.3.8-.5 1.4-1.1 1.4-2.1C13.2 6.1 11.9 5 10 5Z"/></svg></div><h4>Connection report</h4><p>If the keyboard isn't found, one click produces a report of what Windows sees, ready to paste into an issue.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="kicker">A closer look</div><h2>Designed to stay out of your way.</h2></div>
+      <div class="gallery">
+        <figure class="reveal" style="--d:0s"><img src="assets/aula-select.png" alt="Select and apply. Pick keys by hand or with quick presets like WASD and Arrows, then colour them." loading="lazy" width="1980" height="1200"><figcaption><b>Select and apply.</b> Pick keys by hand or with quick presets like WASD and Arrows, then colour them.</figcaption></figure>
+        <figure class="reveal" style="--d:0.06s"><img src="assets/aula-perf.png" alt="Performance. Sleep timer, stored in the keyboard itself." loading="lazy" width="1980" height="1200"><figcaption><b>Performance.</b> Sleep timer, stored in the keyboard itself.</figcaption></figure>
+        <figure class="reveal" style="--d:0.12s"><img src="assets/aula-connect.png" alt="Clear when it can't connect. Step-by-step help and a connection report instead of an empty window." loading="lazy" width="1980" height="1200"><figcaption><b>Clear when it can't connect.</b> Step-by-step help and a connection report instead of an empty window.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="install">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="kicker">Install</div><h2>Running in under a minute.</h2></div>
+      <div class="steps">
+        <div class="step reveal"><h4>Get the runtime</h4><p>Install the <a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0" rel="noopener">.NET 8 Desktop Runtime</a> (x64) if you don't have it. WebView2 is already part of Windows 11.</p></div>
+        <div class="step reveal" style="--d:.06s"><h4>Download AULA.exe</h4><p>Get it from the <a href="https://github.com/Bummblebeedev/aula-control/releases/latest">latest release</a>. There's nothing to install. Put it anywhere and run it.</p></div>
+        <div class="step reveal" style="--d:.12s"><h4>Connect and go</h4><p>Quit the stock AULA driver from its tray icon, then connect the keyboard with the USB cable (wired mode).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal"><div class="kicker">FAQ</div><h2>Questions</h2></div>
+      <div class="faq reveal">
+        <details><summary>Is this made by AULA?</summary><p>No. It's an independent, unofficial project and isn't affiliated with or endorsed by AULA. The keyboard protocol was worked out from the stock driver so the keyboard can be used with different software.</p></details>
+        <details><summary>Which keyboards does it support?</summary><p>The AULA F99, F99 Pro and F99 Wired, over the USB cable. Pick your model in Settings if the layout doesn't match.</p></details>
+        <details><summary>Does 2.4 GHz or Bluetooth work?</summary><p>Not yet. Settings can only be changed over the USB cable, so switch the keyboard to wired mode while you use the app. Your changes stay on the keyboard afterwards.</p></details>
+        <details><summary>Windows says "Windows protected your PC".</summary><p>The exe isn't code-signed, so SmartScreen warns about it. Click <b>More info</b>, then <b>Run anyway</b>. The release notes list a SHA-256 checksum so you can check the file you downloaded.</p></details>
+        <details><summary>Is it safe for my keyboard?</summary><p>The app sends the same kind of commands as the stock driver, but it hasn't been tested on a real F99 yet. Use it at your own risk. Settings → Restore factory settings resets the keyboard if something looks wrong.</p></details>
+        <details><summary>My keyboard isn't detected.</summary><p>Use the USB cable, close the stock AULA driver and wait a few seconds. If it still isn't found, click <b>Connection report</b> on the connect screen and paste the report into a GitHub issue.</p></details>
+        <details><summary>Where are my settings stored?</summary><p>On the keyboard, plus your profiles in <code>%APPDATA%\AULA</code>. There are no accounts, telemetry or online features.</p></details>
+      </div>
+      <div class="final reveal">
+        <h2>Give your AULA keyboard better software.</h2>
+        <p>Free, small and quick. Download it and you're set.</p>
+        <div class="cta"><a class="btn primary" href="https://github.com/Bummblebeedev/aula-control/releases/latest/download/AULA.exe"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6z"/><path d="M4 19h16v2H4z"/></svg>Download AULA.exe</a><a class="btn" href="https://github.com/Bummblebeedev/aula-control">View on GitHub</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Unofficial software. Not affiliated with, endorsed by or supported by AULA. AULA and product names belong to their respective owners. Provided as is, without warranty.</p>
+    <p><a href="https://github.com/Bummblebeedev/aula-control">GitHub</a> · <a href="https://github.com/Bummblebeedev/aula-control/releases">Releases</a> · <a href="https://github.com/Bummblebeedev/aula-control/issues">Report a problem</a></p>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  const tabs = [...document.querySelectorAll(".switch button")], imgs = [...document.querySelectorAll("#window img")];
+  tabs.forEach((b) => b.addEventListener("click", () => {
+    tabs.forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-selected", x === b); });
+    imgs.forEach((im, i) => im.classList.toggle("on", i === +b.dataset.i));
+  }));
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>
+</body>
+</html>
