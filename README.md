@@ -2,58 +2,51 @@
 
 # AULA Control
 
-**Unofficial Windows software for the AULA F99, F99 Pro and F99 Wired.** Remap keys, paint per-key RGB and record macros. One small exe with no installer.
+Unofficial Windows software for the F99, F99 Pro and F99 Wired. For the AULA F99, F99 Pro and F99 Wired.
 
-**[Download AULA.exe](https://github.com/Bummblebeedev/aula-control/releases/latest/download/AULA.exe)** · [Website](https://bummblebeedev.github.io/aula-control/) · [All releases](https://github.com/Bummblebeedev/aula-control/releases)
+**[Download AULA.exe](https://github.com/Bummblebeedev/aula-control/releases/latest/download/AULA.exe)** or read the [website](https://bummblebeedev.github.io/aula-control/).
 
-> Status: **Preview**. Not yet tested on a real F99. It follows the stock driver's protocol.
+## What it does
 
-## Features
+- **Remap any key.** Click or drag across keys, then give them a key, a media control, a shortcut, a combination or a macro.
+- **See the effect first.** Every effect plays on the on-screen board while you set brightness, speed and colour.
+- **Pick keys in one click.** Quick sets such as WASD, arrows or the number row, then one colour for all of them.
+- **Stored on the keyboard.** Lighting, remaps and the sleep timer are written into the F99, so they travel with it.
 
-- **Remap any key**: Assign keys, media controls, app shortcuts, key combinations or macros. Drag to select several keys at once.
-- **Per-key RGB, drag to paint**: Pick a colour and drag across the keyboard. Alt erases. A spectrum fill, presets and recently used colours are one click away.
-- **14 effects, previewed**: Every built-in effect (15 on the F99 Pro) plays on an on-screen keyboard as you tune brightness, speed and colour.
-- **Macro recorder**: Record key sequences with their timing, adjust the delays, then put them on any key.
-- **Profiles**: Keep separate setups for work and games. Switch from the title bar and import or export them as files.
-- **Game mode**: Block the Windows key, Alt+Tab and Alt+F4 while you play. It keeps working from the system tray.
-- **Saved on the keyboard**: Lighting, remaps and macros are written into the keyboard, so they stay when you plug it into another PC.
-- **Sleep timer**: Choose how long the keyboard waits before the backlight turns off, from 1 minute to never.
-- **Connection report**: If the keyboard isn't found, one click produces a report of what Windows sees, ready to paste into an issue.
+## Before the first launch
 
-## Install
-
-1. Install the [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) (x64) if you don't have it. WebView2 is already part of Windows 11.
-2. Download **AULA.exe** from the [latest release](https://github.com/Bummblebeedev/aula-control/releases/latest). There's no installer.
-3. Quit the stock AULA driver, connect the keyboard with the USB cable (wired mode), and run the app.
-
-Windows SmartScreen may warn because the exe isn't code-signed: click **More info**, then **Run anyway**.
-
-SHA-256 of v1.1.0:
+- **.NET 8 Desktop Runtime.** Install the x64 runtime from [Microsoft](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) if it is missing. WebView2 already ships with Windows 11.
+- **Wired mode and the AULA driver.** Connect the USB cable, switch the keyboard to wired mode and quit the stock driver from its tray icon.
+- **SmartScreen.** The exe is not code-signed. Choose More info, then Run anyway. Check the file against this SHA-256:
 
 ```
 3f54ec21c8b94b8731aaf30c4f29f832f9a66fd86939de5669a293d94714cb45  AULA.exe
 ```
 
-## Screenshots
+## Questions
 
-**Lighting**
+**Is this made by AULA?**
+No. It is an independent project, not affiliated with or endorsed by AULA. The protocol was worked out from the stock driver so the keyboard can be used with other software.
 
-<img src="docs/assets/aula-lighting.png" alt="Lighting" width="100%">
+**Has it been tested on an F99?**
+Not yet. It follows the stock driver's protocol but has not run against a real keyboard. Use it at your own risk; Settings, Restore factory settings resets the keyboard.
 
-**Per-key colour**
+**Does 2.4 GHz or Bluetooth work?**
+No. Settings change over the USB cable only. They stay on the keyboard when you switch back to wireless.
 
-<img src="docs/assets/aula-paint.png" alt="Per-key colour" width="100%">
+**The keyboard is not detected**
+Use the cable, quit the stock driver, then open Connection report on the connect screen and paste it into a GitHub issue.
 
-**Key remap**
+## Screens
 
-<img src="docs/assets/aula-keys.png" alt="Key remap" width="100%">
+<img src="docs/assets/aula-keys.png" alt="Remap any key" width="100%">
 
-## Problems
+<img src="docs/assets/aula-lighting.png" alt="See the effect first" width="100%">
 
-Open an [issue](https://github.com/Bummblebeedev/aula-control/issues) with your keyboard model and what happened. If the keyboard isn't detected, include the **Connection report** from the app's connect screen.
+<img src="docs/assets/aula-select.png" alt="Pick keys in one click" width="100%">
 
-## Disclaimer
+<img src="docs/assets/aula-perf.png" alt="Stored on the keyboard" width="100%">
 
-This is an independent project. It is not affiliated with, endorsed by or supported by AULA. AULA and product names belong to their respective owners. The software is provided as is, without warranty. Use it at your own risk.
+---
 
-This repository contains release builds only.
+Unofficial software. Not affiliated with, endorsed by or supported by AULA. AULA and product names belong to their respective owners. Provided as is, without warranty. This repository holds release builds only.
