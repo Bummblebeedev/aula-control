@@ -41,9 +41,9 @@ Use the cable, quit the stock driver, then open Connection report on the connect
 
 <img src="docs/assets/aula-keys.png" alt="Remap any key" width="100%">
 
-<img src="docs/assets/aula-lighting.png" alt="See the effect first" width="100%">
+<img src="docs/assets/aula-effects.jpg" alt="See the effect first" width="100%">
 
-<img src="docs/assets/aula-select.png" alt="Pick keys in one click" width="100%">
+<img src="docs/assets/aula-select.jpg" alt="Pick keys in one click" width="100%">
 
 <img src="docs/assets/aula-perf.png" alt="Stored on the keyboard" width="100%">
 
